@@ -96,6 +96,36 @@
           "4"
         ]
       }
+    },
+    {
+      "id": "e5c8f449-8b61-4477-a109-977746acb083",
+      "username": "john.doe.user",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe.user@ecommerce.owu.com.ua",
+      "emailVerified": false,
+      "enabled": true,
+      "totp": false,
+      "credentials": [
+        {
+          "id": "a0163918-daad-48be-beff-df738edd47af",
+          "type": "password",
+          "value": "user"
+        }
+      ],
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "USER"
+      ],
+      "notBefore": 0,
+      "groups": [],
+      "attributes": {
+        "user_assigned_shop_ids": [
+          "1",
+          "2"
+        ]
+      }
     }
   ],
   "clients": [
@@ -103,18 +133,21 @@
       "id": "13ebd76c-9b22-4ddb-b166-ecb5fd428bfe",
       "clientId": "web-client",
       "name": "Web Client",
-      "description": "",
-      "rootUrl": "",
-      "adminUrl": "",
-      "baseUrl": "",
+      "description": "Frontend React Application",
+      "rootUrl": "http://localhost:3000",
+      "adminUrl": "http://localhost:3000",
+      "baseUrl": "http://localhost:3000",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:3000/silent-check-sso.html",
         "https://oauth.pstmn.io/v1/callback"
       ],
       "webOrigins": [
+        "http://localhost:3000",
         "https://oauth.pstmn.io"
       ],
       "notBefore": 0,
@@ -122,7 +155,7 @@
       "consentRequired": false,
       "standardFlowEnabled": true,
       "implicitFlowEnabled": false,
-      "directAccessGrantsEnabled": false,
+      "directAccessGrantsEnabled": true,
       "serviceAccountsEnabled": false,
       "publicClient": true,
       "frontchannelLogout": true,
@@ -139,7 +172,8 @@
         "require.pushed.authorization.requests": "false",
         "acr.loa.map": "{}",
         "display.on.consent.screen": "false",
-        "token.response.type.bearer.lower-case": "false"
+        "token.response.type.bearer.lower-case": "false",
+        "pkce.code.challenge.method": "S256"
       },
       "authenticationFlowBindingOverrides": {},
       "fullScopeAllowed": true,
